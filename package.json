@@ -1,15 +1,53 @@
 {
   "name": "arc42-skills",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Agent-agnostic arc42 architecture documentation skills",
+  "version": "1.1.0",
+  "description": "Agent-agnostic arc42 architecture documentation skills with DDD, TOGAF, solution architecture, ITIL 4 and diagram skills",
   "license": "CC-BY-SA-4.0",
+  "author": "Georg Sinn <zwitschi82@gmail.com>",
+  "homepage": "https://github.com/Zwitschi/arc42-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zwitschi/arc42-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zwitschi/arc42-skills/issues"
+  },
+  "keywords": [
+    "arc42",
+    "architecture",
+    "documentation",
+    "ddd",
+    "togaf",
+    "itil",
+    "mermaid",
+    "uml",
+    "c4",
+    "agent-skills"
+  ],
+  "bin": {
+    "arc42-skills": "bin/arc42-skills.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "README.de.md",
+    "README.es.md",
+    "LICENSE",
+    "install.sh",
+    "bin/",
+    "skills/",
+    "agents/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
     "lint:shell": "bash -n install.sh",
-    "check": "npm run format:check && npm run lint:md && npm run lint:shell"
+    "lint:js": "node --check bin/arc42-skills.mjs",
+    "check": "npm run format:check && npm run lint:md && npm run lint:shell && npm run lint:js"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.18.1",

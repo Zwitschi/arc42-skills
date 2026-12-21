@@ -40,6 +40,7 @@ arc42-skills/
 ├── README.es.md               # spanische Übersetzung
 ├── LICENSE                    # CC BY-SA 4.0, Georg Sinn
 ├── install.sh                 # kopiert Skills und Adapter für gewählte Agenten in ein Projekt
+├── bin/arc42-skills.mjs       # npx-CLI mit denselben Optionen wie install.sh (auch natives Windows)
 ├── package.json               # npm-Skripte für Formatierung, Lint und Check
 ├── package-lock.json
 ├── skills/                    # kanonische Skill-Definitionen (portables SKILL.md-Format)
@@ -73,9 +74,25 @@ arc42-skills/
 
 ## Installation
 
-Die Skills sind reines Markdown. Du kannst sie von Hand kopieren oder das Installationsskript verwenden. Das Skript ist ein Bash-Skript und läuft unter Linux, macOS und Windows (über WSL oder Git Bash); die native PowerShell-Anleitung für Windows steht weiter unten.
+Die Skills sind reines Markdown. Du kannst sie von Hand kopieren, das Bash-Installationsskript (`install.sh`) ausführen oder die Node.js-CLI über `npx` verwenden. Das Bash-Skript läuft unter Linux, macOS und Windows (über WSL oder Git Bash); die `npx`-CLI läuft ebenfalls unter Linux, macOS und Windows, auch in nativem PowerShell. Die manuelle PowerShell-Anleitung für Windows steht weiter unten.
 
-Linux:
+### npx (Node.js 18+)
+
+Die `npx`-CLI akzeptiert dieselben Optionen wie `install.sh`:
+
+```bash
+npx --yes github:Zwitschi/arc42-skills --target /path/to/project --agent all
+```
+
+Nach der Veröffentlichung des Pakets auf npm funktioniert auch die kürzere Form:
+
+```bash
+npx arc42-skills --target /path/to/project --agent all
+```
+
+Für eine Installation auf Benutzerebene lässt du `--target` weg und ergänzt `--scope user` (z. B. `npx --yes github:Zwitschi/arc42-skills --scope user --agent openclaw`).
+
+### Linux
 
 ```bash
 cd /path/to/arc42-skills
@@ -84,14 +101,14 @@ cd /path/to/arc42-skills
 
 Unterstützte `--agent`-Werte: `claude`, `codex`, `pi`, `openclaw`, `cursor`, `copilot`, `windsurf`, `gemini`, `generic`, `all`.
 
-Optionen:
+Optionen (identisch für `install.sh` und die `npx`-CLI):
 
 - `--target <dir>` — Projektverzeichnis (erforderlich bei `--scope project`; bei `--scope user` nicht nötig). Relative Pfade und `~` werden aus der aktuellen Shell aufgelöst.
 - `--agent <id|all>` — ein Agent oder alle (Standard `all`).
 - `--scope project|user` — Installation im Projekt (Standard) oder in der Benutzerkonfiguration (`~/.claude/skills`, `~/.agents/skills`, `~/.pi/agent/skills`, `~/.gemini/skills`, `~/.cursor/skills`). `copilot` und `windsurf` haben keinen standardmäßigen Skill-Ordner auf Benutzerebene; das Installationsskript meldet dies und überspringt sie, verwende für diese Agenten also `--scope project`. Für eine Installation auf Benutzerebene lässt du `--target` weg, z. B. `./install.sh --scope user --agent openclaw`.
 - `--force` — bestehende Dateien überschreiben (Standard: überspringen).
 
-Das Skript schreibt nur innerhalb des Zielprojekts (oder der genannten Benutzer-Skill-Ordner). Es überschreibt niemals ein vorhandenes Architekturdokument.
+Beide Installationswege schreiben nur innerhalb des Zielprojekts (oder der genannten Benutzer-Skill-Ordner). Sie überschreiben niemals ein vorhandenes Architekturdokument.
 
 ### Windows
 
@@ -129,6 +146,12 @@ Copy-Item "$src\agents\codex\AGENTS.md" .\AGENTS.md
 
 Für Cursor, Copilot oder Windsurf zusätzlich den Rules-Ordner anlegen und den Adapter kopieren, z. B. `New-Item -ItemType Directory -Force .cursor\rules` und `Copy-Item "$src\agents\cursor\.cursor\rules\arc42-skills.mdc" .cursor\rules\`.
 
+**Option 3 — npx (Node.js 18+)** (natives PowerShell, kein WSL oder Git Bash nötig):
+
+```powershell
+npx --yes github:Zwitschi/arc42-skills --target C:\path\to\project --agent all
+```
+
 ### macOS
 
 macOS liefert Bash 3.2 mit; `install.sh` ist damit kompatibel und braucht keine Homebrew-Pakete:
@@ -138,7 +161,7 @@ cd /path/to/arc42-skills
 bash ./install.sh --target ~/projects/my-app --agent all
 ```
 
-Meldet `./install.sh` `Permission denied` (z. B. nach dem Entpacken eines Archivs), hilft der Aufruf mit `bash` wie oben, ohne Dateirechte zu ändern. Mit `--scope user` installierst du stattdessen in die oben aufgeführten Skill-Ordner auf Benutzerebene. Hat Gatekeeper den Download unter Quarantäne gestellt, entferne sie mit `xattr -d com.apple.quarantine install.sh` oder arbeite aus einem normalen Git-Checkout.
+Meldet `./install.sh` `Permission denied` (z. B. nach dem Entpacken eines Archivs), hilft der Aufruf mit `bash` wie oben, ohne Dateirechte zu ändern. Mit `--scope user` installierst du stattdessen in die oben aufgeführten Skill-Ordner auf Benutzerebene. Hat Gatekeeper den Download unter Quarantäne gestellt, entferne sie mit `xattr -d com.apple.quarantine install.sh` oder arbeite aus einem normalen Git-Checkout. Alternativ nutzt du die `npx`-CLI: `npx --yes github:Zwitschi/arc42-skills --target ~/projects/my-app --agent all`.
 
 ### Manuelle Installation
 

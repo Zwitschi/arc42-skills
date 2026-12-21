@@ -22,6 +22,12 @@ Install all adapters into a project:
 ./install.sh --target /path/to/project --agent all
 ```
 
+Or with the Node.js CLI:
+
+```bash
+npx --yes github:Zwitschi/arc42-skills --target /path/to/project --agent all
+```
+
 Only one agent: `--agent claude`. For the user's home configuration:
 `--scope user --agent openclaw`. Existing files are skipped unless
 `--force` is given.
