@@ -11,11 +11,11 @@ between them. Choose the modelling level before drawing.
 
 ## Levels
 
-| Level | Shows | Use |
-| --- | --- | --- |
-| Conceptual | Entity names + relationships, no keys/types | Domain/architecture communication (arc42 5.2 or 8, TOGAF Phase C data architecture) |
-| Logical | Entities, attributes, PK/FK, cardinalities; types generic | Design review, DDD aggregate/data model (arc42 5.2, 8) |
-| Physical | Tables, columns with DB types, indexes, constraints, partitions | Schema design/migration; link, do not fully duplicate schema docs |
+| Level      | Shows                                                           | Use                                                                                 |
+| ---------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Conceptual | Entity names + relationships, no keys/types                     | Domain/architecture communication (arc42 5.2 or 8, TOGAF Phase C data architecture) |
+| Logical    | Entities, attributes, PK/FK, cardinalities; types generic       | Design review, DDD aggregate/data model (arc42 5.2, 8)                              |
+| Physical   | Tables, columns with DB types, indexes, constraints, partitions | Schema design/migration; link, do not fully duplicate schema docs                   |
 
 ## Notation rules
 

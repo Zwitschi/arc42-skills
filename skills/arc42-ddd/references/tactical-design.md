@@ -4,17 +4,17 @@ Apply tactical patterns only to core and valuable supporting contexts.
 
 ## Building blocks
 
-| Pattern | Definition | Modelling rule |
-| --- | --- | --- |
-| Entity | Object with identity and lifecycle | Identity stable across state changes |
-| Value Object | Immutable, defined by attributes | Validate on construction; replace, don't mutate |
-| Aggregate | Cluster of entities/VOs with one root | One transaction boundary; invariants enforced inside |
-| Aggregate Root | Sole entry point to an aggregate | Outside references only by root ID |
-| Domain Event | Something meaningful that happened | Past tense; immutable; carries facts |
-| Domain Service | Operation that fits no entity | Stateless; domain logic only |
-| Repository | Collection-like access to aggregates | One per aggregate root; no query leak |
-| Factory | Complex creation/invariant-safe construction | Use when constructors are insufficient |
-| Application Service | Orchestrates use cases | No domain logic; transactions, auth, events |
+| Pattern             | Definition                                   | Modelling rule                                       |
+| ------------------- | -------------------------------------------- | ---------------------------------------------------- |
+| Entity              | Object with identity and lifecycle           | Identity stable across state changes                 |
+| Value Object        | Immutable, defined by attributes             | Validate on construction; replace, don't mutate      |
+| Aggregate           | Cluster of entities/VOs with one root        | One transaction boundary; invariants enforced inside |
+| Aggregate Root      | Sole entry point to an aggregate             | Outside references only by root ID                   |
+| Domain Event        | Something meaningful that happened           | Past tense; immutable; carries facts                 |
+| Domain Service      | Operation that fits no entity                | Stateless; domain logic only                         |
+| Repository          | Collection-like access to aggregates         | One per aggregate root; no query leak                |
+| Factory             | Complex creation/invariant-safe construction | Use when constructors are insufficient               |
+| Application Service | Orchestrates use cases                       | No domain logic; transactions, auth, events          |
 
 ## Aggregate design checklist
 

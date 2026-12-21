@@ -1,0 +1,16 @@
+{
+  // Line length limit from the project brief: prose lines stay <= 1024 characters.
+  "config": {
+    "MD013": {
+      "line_length": 1024,
+      "heading_line_length": 1024,
+      "code_blocks": false,
+      "tables": false,
+      "strict": false,
+    },
+    "MD033": false,
+    "MD041": false,
+    "MD060": false,
+  },
+  "ignores": ["node_modules/**", "LICENSE"],
+}

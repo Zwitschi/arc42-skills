@@ -28,16 +28,16 @@ assessed (mark as `TBD`).
 
 Every practice page has the same shape and nothing else:
 
-1. **Purpose** — one sentence.
-2. **Value-chain stages** — where it acts.
-3. **Implemented here** — links to runbooks, inventories, alerts, registers
+1. **Purpose**: one sentence.
+2. **Value-chain stages**: where it acts.
+3. **Implemented here**: links to runbooks, inventories, alerts, registers
    and code that do the work.
-4. **Applies to** — the services, devices and configuration files that
+4. **Applies to**: the services, devices and configuration files that
    take part, derived from registry selectors.
-5. **Status** — `operating`, `partial` or `not applicable`.
-6. **Gap** — the missing piece for a `partial` practice, or the reason for
+5. **Status**: `operating`, `partial` or `not applicable`.
+6. **Gap**: the missing piece for a `partial` practice, or the reason for
    a `not applicable` one.
-7. **Level** — maturity 0–5 with the evidence that justifies it; no level
+7. **Level**: maturity 0–5 with the evidence that justifies it; no level
    for `not applicable`.
 
 ## Process records

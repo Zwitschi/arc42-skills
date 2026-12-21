@@ -7,11 +7,11 @@ checkpoints and exceptions.
 
 Write each principle as:
 
-| Field | Content |
-| --- | --- |
-| Name | Short, memorable |
-| Statement | One sentence rule |
-| Rationale | Why it matters |
+| Field        | Content                         |
+| ------------ | ------------------------------- |
+| Name         | Short, memorable                |
+| Statement    | One sentence rule               |
+| Rationale    | Why it matters                  |
 | Implications | What teams must do / trade-offs |
 
 Keep the list short (5–10). Record it in Section 2 and link the ADRs that
@@ -41,6 +41,6 @@ not a governance record but a gap.
 
 ## Tailoring note
 
-State which TOGAF phases the organisation actually runs, which deliverables
+State which TOGAF phases the organization actually runs, which deliverables
 are mandatory, and who may approve. A small estate may combine phases E–G
 into one review; say so explicitly.

@@ -13,14 +13,14 @@ stereotypes matter.
 
 ## Pick the diagram
 
-| Question | Diagram | arc42 section |
-| --- | --- | --- |
+| Question                                        | Diagram                     | arc42 section           |
+| ----------------------------------------------- | --------------------------- | ----------------------- |
 | What are the types/modules and their relations? | Class / package / component | 5 (Level 2), 8 concepts |
-| How do participants interact over time? | Sequence (or communication) | 6 Runtime View |
-| What states can an object/entity have? | State machine | 8 concepts / 5.2 |
-| What is the flow of activities with decisions? | Activity | 6, or process docs |
-| What runs where? | Deployment | 7 Deployment View |
-| Who uses what? | Use case | 1.1 / 3.1 (sparingly) |
+| How do participants interact over time?         | Sequence (or communication) | 6 Runtime View          |
+| What states can an object/entity have?          | State machine               | 8 concepts / 5.2        |
+| What is the flow of activities with decisions?  | Activity                    | 6, or process docs      |
+| What runs where?                                | Deployment                  | 7 Deployment View       |
+| Who uses what?                                  | Use case                    | 1.1 / 3.1 (sparingly)   |
 
 ## Notation rules
 
@@ -47,7 +47,7 @@ stereotypes matter.
 ## Text formats
 
 - Mermaid: `classDiagram`, `sequenceDiagram`, `stateDiagram-v2`;
-  Mermaid has no full deployment or activity syntax — use a flowchart or
+  Mermaid has no full deployment or activity syntax: use a flowchart or
   PlantUML there.
 - PlantUML is the choice for full UML and C4-PlantUML; store `.puml` next
   to the Markdown and reference the file.

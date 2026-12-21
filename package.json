@@ -1,0 +1,18 @@
+{
+  "name": "arc42-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent-agnostic arc42 architecture documentation skills",
+  "license": "CC-BY-SA-4.0",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\"",
+    "lint:shell": "bash -n install.sh",
+    "check": "npm run format:check && npm run lint:md && npm run lint:shell"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.18.1",
+    "prettier": "^3.6.2"
+  }
+}

@@ -1,1 +1,8 @@
+# Local private reference, never publish
 house-style.md
+
+# Tooling artifacts
+node_modules/
+.prettiercache/
+.cache/
+*.log

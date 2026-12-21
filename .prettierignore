@@ -1,0 +1,5 @@
+# Prettier should not rewrite generated, legal or ignore files.
+LICENSE
+.gitignore
+node_modules/
+.prettiercache/

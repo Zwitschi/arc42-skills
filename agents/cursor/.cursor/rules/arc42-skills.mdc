@@ -9,11 +9,9 @@ When working on architecture documentation or Domain-Driven Design:
 - Load the matching skill from `.cursor/skills/<name>/SKILL.md`:
   `arc42-architecture`, `arc42-init`, `arc42-review`, `arc42-lint`,
   `arc42-ddd`, `togaf-architecture`, `solution-architecture`, `itsm-itil`, `diagram-mermaid`, `diagram-uml`, `diagram-c4`, `diagram-erd`.
-- Read existing files under `docs/arc42/` before writing; extend, never
-  overwrite.
+- Read existing files under `docs/arc42/` before writing; extend, never overwrite.
 - Canonical structure is arc42 9.1.3-EN; every section is optional.
 - Ask for missing facts; record `TBD — needs <role>: <question>`.
-- Keep stable IDs (`QG`, `IF`, `BB`, `RS`, `INF`, `CON`, `ADR`, `QS`,
-  `RISK` + `-n`) consistent; never renumber.
+- Keep stable IDs (`QG`, `IF`, `BB`, `RS`, `INF`, `CON`, `ADR`, `QS`, `RISK` + `-n`) consistent; never renumber.
 - Diagrams: text files in `docs/arc42/diagrams/` (Mermaid by default).
-- Licence: CC BY-SA 4.0 © 2026 Georg Sinn <zwitschi82@gmail.com>.
+- License: CC BY-SA 4.0 © 2026 Georg Sinn <zwitschi82@gmail.com>.

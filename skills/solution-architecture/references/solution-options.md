@@ -4,18 +4,18 @@
 
 Use the same criteria and ordering for every option. A workable shape:
 
-| Criterion | Weight | Option A: reuse/extend | Option B: buy/SaaS | Option C: custom build |
-| --- | --- | --- | --- | --- |
-| Fit to requirements | high | ... | ... | ... |
-| Time to first value | high | ... | ... | ... |
-| Run cost (3 yr) | medium | ... | ... | ... |
-| Build/change cost | medium | ... | ... | ... |
-| Architecture fit (principles, standards) | high | ... | ... | ... |
-| Skill and resource availability | medium | ... | ... | ... |
-| Dependency / lock-in risk | medium | ... | ... | ... |
-| Security and compliance | high | ... | ... | ... |
-| Exit / reversibility | low | ... | ... | ... |
-| Evidence quality (prototype, quote, benchmark) | — | ... | ... | ... |
+| Criterion                                      | Weight | Option A: reuse/extend | Option B: buy/SaaS | Option C: custom build |
+| ---------------------------------------------- | ------ | ---------------------- | ------------------ | ---------------------- |
+| Fit to requirements                            | high   | ...                    | ...                | ...                    |
+| Time to first value                            | high   | ...                    | ...                | ...                    |
+| Run cost (3 yr)                                | medium | ...                    | ...                | ...                    |
+| Build/change cost                              | medium | ...                    | ...                | ...                    |
+| Architecture fit (principles, standards)       | high   | ...                    | ...                | ...                    |
+| Skill and resource availability                | medium | ...                    | ...                | ...                    |
+| Dependency / lock-in risk                      | medium | ...                    | ...                | ...                    |
+| Security and compliance                        | high   | ...                    | ...                | ...                    |
+| Exit / reversibility                           | low    | ...                    | ...                | ...                    |
+| Evidence quality (prototype, quote, benchmark) | :      | ...                    | ...                | ...                    |
 
 ## Rules for honest comparisons
 
@@ -27,7 +27,7 @@ Use the same criteria and ordering for every option. A workable shape:
   `assumption (unverified)`. An assumption does not weigh the same as a
   measured fact.
 - Record total cost over a stated horizon, including run and exit cost —
-  not licence price alone.
+  not license price alone.
 - Name the decider, the date and the acceptance status in the ADR.
 - If a requirement cannot be met by any option, record it instead of
   quietly lowering the criterion.
@@ -39,7 +39,7 @@ Use the same criteria and ordering for every option. A workable shape:
 
 ## Status
 
-**YYYY-MM-DD**: Accepted — Option B (<one-line summary>). Owner: <role>.
+**YYYY-MM-DD**: Accepted: Option B (<one-line summary>). Owner: <role>.
 
 ## Context
 
@@ -47,11 +47,11 @@ Use the same criteria and ordering for every option. A workable shape:
 
 ## Decision
 
-Accepted: **Option B — <summary>.** Options considered:
+Accepted: **Option B: <summary>.** Options considered:
 
-- **Option A** — ...; pros/cons
-- **Option B** — ...; pros/cons
-- **Option C** — ...; pros/cons
+- **Option A**: ...; pros/cons
+- **Option B**: ...; pros/cons
+- **Option C**: ...; pros/cons
 
 Final choice: Option B because <reason>. Confirmed by <who> on <date>.
 
@@ -66,6 +66,6 @@ Final choice: Option B because <reason>. Confirmed by <who> on <date>.
 
 ## Open points
 
-Every unresolved choice becomes `TBD — needs <role>: <question>` or is
+Every unresolved choice becomes `TBD: needs <role>: <question>` or is
 listed under Open points in the ADR; deferred decisions state the trigger
 that reopens them.

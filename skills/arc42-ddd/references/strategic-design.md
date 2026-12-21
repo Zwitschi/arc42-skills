@@ -5,12 +5,11 @@
 Use collaborative discovery (event storming, domain storytelling, or
 structured interviews). Collect:
 
-- **Domain events** — facts in past tense (`OrderPlaced`, `InvoiceIssued`).
-- **Commands** — what triggers an event, who issues it.
-- **Actors / policies** — people, systems, and "when X then Y" rules.
-- **Hot spots** — conflicts, ambiguities, high-frequency or compliance-
-  critical points.
-- **Open questions** — each with the expert who can answer it.
+- **Domain events**: facts in past tense (`OrderPlaced`, `InvoiceIssued`).
+- **Commands**: what triggers an event, who issues it.
+- **Actors / policies**: people, systems, and "when X then Y" rules.
+- **Hot spots**: conflicts, ambiguities, high-frequency or compliance- critical points.
+- **Open questions**: each with the expert who can answer it.
 
 Output table: `Event | Triggering command | Actor | Data | Hot spot`.
 
@@ -18,11 +17,11 @@ Output table: `Event | Triggering command | Actor | Data | Hot spot`.
 
 Group related events/capabilities into problem-space areas. Classify:
 
-| Type | Meaning | Investment |
-| --- | --- | --- |
-| Core | Differentiator, competitive advantage | Best people, custom model |
-| Supporting | Necessary, specific but not differentiating | Custom, lean |
-| Generic | Solved problem (auth, billing, mail) | Buy/adopt standard |
+| Type       | Meaning                                     | Investment                |
+| ---------- | ------------------------------------------- | ------------------------- |
+| Core       | Differentiator, competitive advantage       | Best people, custom model |
+| Supporting | Necessary, specific but not differentiating | Custom, lean              |
+| Generic    | Solved problem (auth, billing, mail)        | Buy/adopt standard        |
 
 Output: `Subdomain | Type | Capabilities | Why this type`.
 
@@ -39,16 +38,16 @@ rename. Does the boundary match a team that can own it (Conway)?
 
 Draw contexts and the relationships between them. Patterns:
 
-| Pattern | Use when |
-| --- | --- |
-| Partnership | Two teams succeed/fail together; coordinated change |
-| Shared Kernel | Small, jointly owned model shared by two contexts |
-| Customer/Supplier | Downstream needs influence upstream priorities |
-| Conformist | Downstream accepts upstream model without influence |
+| Pattern                    | Use when                                             |
+| -------------------------- | ---------------------------------------------------- |
+| Partnership                | Two teams succeed/fail together; coordinated change  |
+| Shared Kernel              | Small, jointly owned model shared by two contexts    |
+| Customer/Supplier          | Downstream needs influence upstream priorities       |
+| Conformist                 | Downstream accepts upstream model without influence  |
 | Anticorruption Layer (ACL) | Downstream must protect its model from a foreign one |
-| Open Host Service (OHS) | Upstream exposes a stable public protocol |
-| Published Language | Documented, shared exchange format (with OHS/ACL) |
-| Separate Ways | No integration worth the cost |
+| Open Host Service (OHS)    | Upstream exposes a stable public protocol            |
+| Published Language         | Documented, shared exchange format (with OHS/ACL)    |
+| Separate Ways              | No integration worth the cost                        |
 
 Record for each edge: direction (`U`/`D`), pattern, exchanged data, and
 owner. Mark ambiguous relationships as TBD.

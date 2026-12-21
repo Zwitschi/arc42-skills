@@ -1,6 +1,6 @@
 ---
 name: togaf-architecture
-description: Apply TOGAF (The Open Group Architecture Framework, 10th edition) — ADM phases Preliminary through H, architecture domains, content framework, building blocks, principles and governance — and capture results in arc42 documentation and ADR records. Use for enterprise-architecture planning, capability/transition roadmaps, architecture governance or TOGAF-tailored work.
+description: Apply TOGAF (The Open Group Architecture Framework, 10th edition): ADM phases Preliminary through H, architecture domains, content framework, building blocks, principles and governance: and capture results in arc42 documentation and ADR records. Use for enterprise-architecture planning, capability/transition roadmaps, architecture governance or TOGAF-tailored work.
 license: CC-BY-SA-4.0
 ---
 
@@ -25,18 +25,18 @@ For solution options and delivery roadmaps, pair with `solution-architecture`.
 
 ## TOGAF at a glance
 
-| Concept | Meaning |
-| --- | --- |
-| Four domains | Business, Data, Application, Technology architecture |
-| ADM | Iterative cycle: Preliminary, A–H, with Requirements Management throughout |
-| Architecture Content Framework | Deliverables → artifacts → building blocks (catalogs, matrices, diagrams) |
-| Building blocks | ABB = logical/reusable definition; SBB = concrete product/implementation |
-| Enterprise Continuum | From generic foundation architectures to organisation-specific ones |
-| Architecture Governance | Principles, Architecture Board, compliance reviews, dispensation |
+| Concept                        | Meaning                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| Four domains                   | Business, Data, Application, Technology architecture                       |
+| ADM                            | Iterative cycle: Preliminary, A–H, with Requirements Management throughout |
+| Architecture Content Framework | Deliverables → artifacts → building blocks (catalogs, matrices, diagrams)  |
+| Building blocks                | ABB = logical/reusable definition; SBB = concrete product/implementation   |
+| Enterprise Continuum           | From generic foundation architectures to organization-specific ones        |
+| Architecture Governance        | Principles, Architecture Board, compliance reviews, dispensation           |
 
 TOGAF 10 (2022) splits the method into the TOGAF Standard (ADM and
 fundamentals) and the TOGAF Series Guides; tailor the method to the
-organisation and say what was tailored.
+organization and say what was tailored.
 
 ## Workflow
 
@@ -46,7 +46,7 @@ organisation and say what was tailored.
 2. **Run the needed ADM phase(s)** using `references/adm-phases.md`. Never
    run all phases mechanically; skip or merge what adds no value and record
    the tailoring decision.
-3. **Produce only deliverables the organisation will use.** Prefer a few
+3. **Produce only deliverables the organization will use.** Prefer a few
    filled catalogs/matrices/diagrams over empty templates.
 4. **Record decisions and principles.** Architecture principles have
    name, statement, rationale, implications. Real decisions become ADRs
@@ -63,11 +63,11 @@ organisation and say what was tailored.
 
 ## Depth levels
 
-- **LIGHT** — architecture vision, principles, capability map, one target
-  and transition view. Fits a small organisation.
-- **STANDARD** — Phases A–D essentials, gap analysis, roadmap, governance
+- **LIGHT**: architecture vision, principles, capability map, one target
+  and transition view. Fits a small organization.
+- **STANDARD**: Phases A–D essentials, gap analysis, roadmap, governance
   checkpoints.
-- **FULL** — phase deliverables A–H, Architecture Repository with ABB/SBB
+- **FULL**: phase deliverables A–H, Architecture Repository with ABB/SBB
   catalogues, formal governance.
 
 ## Rules
@@ -78,13 +78,13 @@ organisation and say what was tailored.
   from implementation choices; ABBs before SBBs.
 - Every architecture principle and governance exception is traceable to a
   stakeholder concern and a measurable outcome.
-- No invented facts: mark gaps `TBD — needs <stakeholder>: <question>`.
+- No invented facts: mark gaps `TBD: needs <stakeholder>: <question>`.
 - Follow the project's existing documentation style; keep tone factual and concise.
 - Use stable IDs; reuse arc42 prefixes (`QG`, `IF`, `BB`, `ADR`, `QS`,
   `RISK`) for anything that enters arc42.
 
 ## References
 
-- `references/adm-phases.md` — phases, purpose, key inputs/outputs.
-- `references/arc42-mapping.md` — TOGAF deliverables ↔ arc42 sections.
-- `references/governance.md` — principles, Architecture Board, compliance.
+- `references/adm-phases.md`: phases, purpose, key inputs/outputs.
+- `references/arc42-mapping.md`: TOGAF deliverables ↔ arc42 sections.
+- `references/governance.md`: principles, Architecture Board, compliance.

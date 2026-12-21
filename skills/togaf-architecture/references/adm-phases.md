@@ -4,17 +4,17 @@ Requirements Management applies across the whole cycle; every phase
 consumes and produces requirements. The ADM is iterative and can start at
 any phase.
 
-| Phase | Purpose | Key outputs (select what the organisation uses) |
-| --- | --- | --- |
-| **Preliminary** | Prepare the organisation: principles, governance, repository, capability | Architecture principles, Architecture Board terms, tailored ADM, repository setup |
-| **A — Architecture Vision** | Scope, stakeholders, high-level vision, approval | Request for Architecture Work, stakeholder map, architecture vision, capability assessment, value proposition, approved Statement of Architecture Work |
-| **B — Business Architecture** | Describe the target business architecture and baseline | Capability map, value streams, business processes, organisation map, gap analysis |
-| **C — Information Systems** | Data architecture and application architecture, baseline and target | Data entity/data component catalogues, application portfolio, interface catalogue, gap analysis |
-| **D — Technology Architecture** | Technology building blocks, platforms, infrastructure | Technology standards, infrastructure catalogues, gap analysis |
-| **E — Opportunities and Solutions** | Turn gaps into work packages and solution building blocks | Work packages, project breakdown, transition architectures, solution options |
-| **F — Migration Planning** | Order, cost and schedule the migration | Implementation and migration plan, transition architecture milestones, benefit/cost analysis |
-| **G — Implementation Governance** | Ensure projects conform to target architecture | Architecture compliance reviews, contracts, exemptions/dispensations |
-| **H — Architecture Change Management** | Manage change to architecture, trigger new cycles | Change requests, architecture change log, updated roadmap, decision to recycle |
+| Phase                                 | Purpose                                                                  | Key outputs (select what the organization uses)                                                                                                        |
+| ------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Preliminary**                       | Prepare the organization: principles, governance, repository, capability | Architecture principles, Architecture Board terms, tailored ADM, repository setup                                                                      |
+| **A: Architecture Vision**            | Scope, stakeholders, high-level vision, approval                         | Request for Architecture Work, stakeholder map, architecture vision, capability assessment, value proposition, approved Statement of Architecture Work |
+| **B: Business Architecture**          | Describe the target business architecture and baseline                   | Capability map, value streams, business processes, organization map, gap analysis                                                                      |
+| **C: Information Systems**            | Data architecture and application architecture, baseline and target      | Data entity/data component catalogues, application portfolio, interface catalogue, gap analysis                                                        |
+| **D: Technology Architecture**        | Technology building blocks, platforms, infrastructure                    | Technology standards, infrastructure catalogues, gap analysis                                                                                          |
+| **E: Opportunities and Solutions**    | Turn gaps into work packages and solution building blocks                | Work packages, project breakdown, transition architectures, solution options                                                                           |
+| **F: Migration Planning**             | Order, cost and schedule the migration                                   | Implementation and migration plan, transition architecture milestones, benefit/cost analysis                                                           |
+| **G: Implementation Governance**      | Ensure projects conform to target architecture                           | Architecture compliance reviews, contracts, exemptions/dispensations                                                                                   |
+| **H: Architecture Change Management** | Manage change to architecture, trigger new cycles                        | Change requests, architecture change log, updated roadmap, decision to recycle                                                                         |
 
 ## Phase questions to ask
 

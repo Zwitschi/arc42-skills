@@ -1,0 +1,10 @@
+{
+  "printWidth": 1024,
+  "proseWrap": "preserve",
+  "singleQuote": false,
+  "semi": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "trailingComma": "all",
+  "endOfLine": "lf"
+}

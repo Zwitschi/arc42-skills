@@ -1,6 +1,6 @@
 ---
 name: diagram-mermaid
-description: Produce and review Mermaid diagrams for architecture documentation — flowcharts, sequence, class, state, C4, ER, timeline and deployment-like views — with the repository's diagram conventions, palette and file layout. Use when a diagram is requested or when a Mermaid block needs fixing.
+description: Produce and review Mermaid diagrams for architecture documentation: flowcharts, sequence, class, state, C4, ER, timeline and deployment-like views: with the repository's diagram conventions, palette and file layout. Use when a diagram is requested or when a Mermaid block needs fixing.
 license: CC-BY-SA-4.0
 ---
 

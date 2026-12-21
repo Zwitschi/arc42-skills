@@ -18,31 +18,33 @@ ask the user to paste content.
 2. Read the target files and the section guides in
    `skills/arc42-architecture/references/` that match their numbers.
 3. Check dimensions:
-   - **Completeness** — required subheadings for the stated level exist and
+   - **Completeness**: required subheadings for the stated level exist and
      have substance (not placeholder text).
-   - **Accuracy/concreteness** — statements are specific, measurable where
+   - **Accuracy/concreteness**: statements are specific, measurable where
      relevant, consistent with the code/infrastructure you can see.
-   - **Consistency** — names, IDs and cross-references match across sections
+   - **Consistency**: names, IDs and cross-references match across sections
      (IDs: `QG`, `IF`, `BB`, `RS`, `INF`, `CON`, `ADR`, `QS`, `RISK`).
-   - **Traceability** — goals → strategy → blocks → scenarios → decisions →
+   - **Traceability**: goals → strategy → blocks → scenarios → decisions →
      risks form a coherent chain.
-   - **Diagrams** — present where useful, referenced, legible and consistent
+   - **Diagrams**: present where useful, referenced, legible and consistent
      with the text.
 4. Apply detail-level awareness: a LEAN section is not incomplete just
    because it omits Level 2 or thorough descriptions.
 5. Report findings grouped by severity:
 
-   | Severity | Meaning |
-   | --- | --- |
-   | Critical | Contradiction or wrong/misleading content |
-   | Major | Missing required content for the stated level |
-   | Minor | Imprecision, style, local improvement |
+   | Severity | Meaning                                       |
+   | -------- | --------------------------------------------- |
+   | Critical | Contradiction or wrong/misleading content     |
+   | Major    | Missing required content for the stated level |
+   | Minor    | Imprecision, style, local improvement         |
 
    Each finding: location (file + heading), issue, why it matters, concrete
    suggested fix.
+
 6. End with the three most valuable next actions and offer to apply the
    Critical fixes with `arc42-architecture`.
 
 ## Constraints
+
 - Do not rewrite the whole document unasked; review first, edit on request.
 - Distinguish facts found in the files from assumptions.
