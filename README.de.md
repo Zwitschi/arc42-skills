@@ -11,7 +11,7 @@ Dies ist ein neu geschriebenes, unabhängiges Skill-Set von Georg Sinn <zwitschi
 | Skill                           | Zweck                                                                                                                                                         |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `skills/arc42-architecture/`    | Zentrale Skill: erstellt, erweitert und pflegt arc42-Dokumentation. Enthält einen Leitfaden für jedes der 12 Kapitel sowie eine ausfüllbare Markdown-Vorlage. |
-| `skills/arc42-init/`            | Legt ein neues arc42-Dokument aus der Vorlage an (Kapitel, IDs, Diagrammordner).                                                                              |
+| `skills/arc42-init/`            | Legt ein neues arc42-Dokument aus der Vorlage an (Kapitel, IDs, Diagrammordner und optionaler ADR-Ordner).                                                    |
 | `skills/arc42-review/`          | Prüft ein Kapitel oder das gesamte Dokument auf Vollständigkeit, Konsistenz und Qualität.                                                                     |
 | `skills/arc42-lint/`            | Prüft die Konsistenz zwischen Kapiteln mechanisch (IDs, Namen, Verweise).                                                                                     |
 | `skills/arc42-ddd/`             | Unterstützt strategische und taktische DDD-Modellierung und ordnet jedes Ergebnis dem richtigen arc42-Kapitel zu.                                             |
@@ -19,8 +19,8 @@ Dies ist ein neu geschriebenes, unabhängiges Skill-Set von Georg Sinn <zwitschi
 | `skills/solution-architecture/` | Gestaltet eine Lösungsarchitektur: Kontext, Optionsbewertung, beschlossene Lösung und Roadmap.                                                                |
 | `skills/itsm-itil/`             | Dokumentiert IT-Service-Management mit ITIL 4: Dimensionen, Wertschöpfungskette, Servicekatalog, 34 Practices, evidenzbasierte Reifegrade.                    |
 | `skills/diagram-mermaid/`       | Mermaid-Diagramme mit den Diagrammkonventionen und der Palette des Repositorys.                                                                               |
-| `skills/diagram-uml/`           | UML-2.5-Klassen-, Sequenz-, Zustands-, Aktivitäts-, Komponenten- und Verteilungsdiagramme.                                                                    |
-| `skills/diagram-c4/`            | C4-Ansichten: Context, Container, Component, Dynamic und Deployment.                                                                                          |
+| `skills/diagram-uml/`           | UML-2.5-Klassen-, Sequenz-, Zustands-, Aktivitäts-, Komponenten-, Verteilungs-, Anwendungsfall- und Paketdiagramme.                                           |
+| `skills/diagram-c4/`            | C4-Ansichten: System Context, Container, Component, Code, Dynamic und Deployment.                                                                             |
 | `skills/diagram-erd/`           | Entity-Relationship-Diagramme auf konzeptioneller, logischer und physischer Ebene.                                                                            |
 
 Die kanonische Dokumentationsstruktur folgt der offiziellen [arc42-Vorlage](https://github.com/arc42/arc42-template), englische Ausgabe **9.1.3** (November 2026).
@@ -29,16 +29,23 @@ Die kanonische Dokumentationsstruktur folgt der offiziellen [arc42-Vorlage](http
 
 ```text
 arc42-skills/
+├── .editorconfig              # Editor-Einstellungen
+├── .gitignore                 # von Git ausgeschlossene Dateien
+├── .markdownlint-cli2.jsonc   # Markdown-Lint-Konfiguration
+├── .prettierignore            # Prettier-Ignorierliste
+├── .prettierrc                # Prettier-Formatierungsregeln
 ├── AGENTS.md                  # agentenneutrale Anweisungen (Single Source of Truth)
 ├── README.md                  # diese Datei (Englisch)
 ├── README.de.md               # deutsche Übersetzung
 ├── README.es.md               # spanische Übersetzung
 ├── LICENSE                    # CC BY-SA 4.0, Georg Sinn
-├── install.sh                 # kopiert/verlinkt Skills für gewählte Agenten in ein Projekt
+├── install.sh                 # kopiert Skills und Adapter für gewählte Agenten in ein Projekt
+├── package.json               # npm-Skripte für Formatierung, Lint und Check
+├── package-lock.json
 ├── skills/                    # kanonische Skill-Definitionen (portables SKILL.md-Format)
 │   ├── arc42-architecture/
 │   │   ├── SKILL.md
-│   │   ├── references/01…12   # Leitfaden je Kapitel
+│   │   ├── references/        # Leitfäden 01…12, Konventionen, House Style
 │   │   └── assets/arc42-template.md
 │   ├── arc42-init/
 │   ├── arc42-review/
@@ -52,6 +59,7 @@ arc42-skills/
 │   ├── diagram-c4/
 │   └── diagram-erd/
 └── agents/                    # schlanke Adapter je Agent-Framework
+    ├── README.md              # Adapter-Übersicht
     ├── claude/                # CLAUDE.md + Claude-Code-Plugin-Manifest
     ├── codex/                 # AGENTS.md
     ├── pi/                    # AGENTS.md
@@ -78,9 +86,9 @@ Unterstützte `--agent`-Werte: `claude`, `codex`, `pi`, `openclaw`, `cursor`, `c
 
 Optionen:
 
-- `--target <dir>` — Projektverzeichnis (erforderlich). Relative Pfade und `~` werden aus der aktuellen Shell aufgelöst.
+- `--target <dir>` — Projektverzeichnis (erforderlich bei `--scope project`; bei `--scope user` nicht nötig). Relative Pfade und `~` werden aus der aktuellen Shell aufgelöst.
 - `--agent <id|all>` — ein Agent oder alle (Standard `all`).
-- `--scope project|user` — Installation im Projekt (Standard) oder in der Benutzerkonfiguration (`~/.claude/skills`, `~/.agents/skills`, `~/.pi/agent/skills`, `~/.gemini/skills`).
+- `--scope project|user` — Installation im Projekt (Standard) oder in der Benutzerkonfiguration (`~/.claude/skills`, `~/.agents/skills`, `~/.pi/agent/skills`, `~/.gemini/skills`, `~/.cursor/skills`). `copilot` und `windsurf` haben keinen standardmäßigen Skill-Ordner auf Benutzerebene; das Installationsskript meldet dies und überspringt sie, verwende für diese Agenten also `--scope project`. Für eine Installation auf Benutzerebene lässt du `--target` weg, z. B. `./install.sh --scope user --agent openclaw`.
 - `--force` — bestehende Dateien überschreiben (Standard: überspringen).
 
 Das Skript schreibt nur innerhalb des Zielprojekts (oder der genannten Benutzer-Skill-Ordner). Es überschreibt niemals ein vorhandenes Architekturdokument.
@@ -99,7 +107,7 @@ cd /c/path/to/arc42-skills
 ./install.sh --target /c/path/to/project --agent claude
 ```
 
-Falls das Skript nicht ausführbar ist, rufe es ausdrücklich mit `bash install.sh ...` auf. Administratorrechte sind nicht nötig.
+Falls das Skript nicht ausführbar ist, rufe es ausdrücklich mit `bash install.sh ...` auf. Administratorrechte sind nicht nötig. Für eine Installation auf Benutzerebene in Git Bash oder WSL lässt du `--target` weg und ergänzt `--scope user`, z. B. `./install.sh --scope user --agent openclaw`.
 
 **Option 2 — Windows PowerShell** (native Kopie, kein WSL nötig). Ersetze `C:\path\to\arc42-skills` durch deinen Checkout-Pfad und führe die Befehle im Projektstamm aus:
 
@@ -130,28 +138,29 @@ cd /path/to/arc42-skills
 bash ./install.sh --target ~/projects/my-app --agent all
 ```
 
-Meldet `./install.sh` `Permission denied` (z. B. nach dem Entpacken eines Archivs), hilft der Aufruf mit `bash` wie oben, ohne Dateirechte zu ändern. Mit `--scope user` installierst du statt in ein Projekt nach `~/.claude/skills`, `~/.agents/skills`, `~/.pi/agent/skills` oder `~/.gemini/skills`. Hat Gatekeeper den Download unter Quarantäne gestellt, entferne sie mit `xattr -d com.apple.quarantine install.sh` oder arbeite aus einem normalen Git-Checkout.
+Meldet `./install.sh` `Permission denied` (z. B. nach dem Entpacken eines Archivs), hilft der Aufruf mit `bash` wie oben, ohne Dateirechte zu ändern. Mit `--scope user` installierst du stattdessen in die oben aufgeführten Skill-Ordner auf Benutzerebene. Hat Gatekeeper den Download unter Quarantäne gestellt, entferne sie mit `xattr -d com.apple.quarantine install.sh` oder arbeite aus einem normalen Git-Checkout.
 
 ### Manuelle Installation
 
-| Agent          | Skills nach                                 | Adapter nach                      |
-| -------------- | ------------------------------------------- | --------------------------------- |
-| Claude Code    | `.claude/skills/`                           | `CLAUDE.md`                       |
-| Codex          | `.agents/skills/`                           | `AGENTS.md`                       |
-| Pi             | `.pi/skills/` (oder `~/.pi/agent/skills`)   | `AGENTS.md`                       |
-| OpenClaw       | `~/.openclaw/skills/` (Symlink-Farm)        | `AGENTS.md` im Agent-Workspace    |
-| Cursor         | `.cursor/skills/`                           | `.cursor/rules/arc42-skills.mdc`  |
-| GitHub Copilot | `.github/skills/`                           | `.github/copilot-instructions.md` |
-| Windsurf       | `.windsurf/skills/`                         | `.windsurf/rules/arc42-skills.md` |
-| Gemini CLI     | `.gemini/skills/` (oder `~/.gemini/skills`) | `GEMINI.md`                       |
-| Andere         | `.agents/skills/`                           | `AGENTS.md`                       |
+| Agent          | Skills nach                                                                          | Adapter nach                      |
+| -------------- | ------------------------------------------------------------------------------------ | --------------------------------- |
+| Claude Code    | `.claude/skills/`                                                                    | `CLAUDE.md`                       |
+| Codex          | `.agents/skills/`                                                                    | `AGENTS.md`                       |
+| Pi             | `.pi/skills/` (oder `~/.pi/agent/skills`)                                            | `AGENTS.md`                       |
+| OpenClaw       | `.agents/skills/` (oder `~/.agents/skills/`; `~/.openclaw/skills/` als Symlink-Farm) | `AGENTS.md` im Agent-Workspace    |
+| Cursor         | `.cursor/skills/`                                                                    | `.cursor/rules/arc42-skills.mdc`  |
+| GitHub Copilot | `.github/skills/`                                                                    | `.github/copilot-instructions.md` |
+| Windsurf       | `.windsurf/skills/`                                                                  | `.windsurf/rules/arc42-skills.md` |
+| Gemini CLI     | `.gemini/skills/` (oder `~/.gemini/skills`)                                          | `GEMINI.md`                       |
+| Andere         | `.agents/skills/`                                                                    | `AGENTS.md`                       |
 
 ## Dokumentationskonventionen
 
 - Dokumente liegen in `docs/arc42/` (eine Datei pro Kapitel, `01_introduction_and_goals.md` … `12_glossary.md`) oder als einzelne Datei `docs/arc42/arc42.md`. Beide Varianten werden unterstützt.
 - Diagramme sind textbasiert und versioniert (`mermaid` als Standard; PlantUML/C4, Structurizr oder draw.io-Export sind zulässig). Jedes Diagramm liegt in `docs/arc42/diagrams/` und wird aus dem Kapitel verlinkt, nie als Bild eingebettet.
 - Stabile IDs ermöglichen die Prüfung zwischen Kapiteln:
-  - `QC-1`, `QG-1`: Qualitätsziele (Kapitel 1.2)
+  - `QG-1`: Qualitätsziele (Kapitel 1.2)
+  - `QC-1`: Qualitätsmerkmale/-kategorien (z. B. ISO 25010; Kapitel 1.2 und 10)
   - `QS-1`: Qualitätsszenarien (Kapitel 10.2)
   - `IF-1`: externe Schnittstellen (Kapitel 3)
   - `BB-1`: Bausteine (Kapitel 5)

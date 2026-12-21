@@ -1,7 +1,20 @@
 #!/usr/bin/env bash
 # Install arc42-skills into a project (or user config) for one or more agents.
-# Usage: ./install.sh --target <dir> [--agent <id|all>] [--scope project|user] [--force]
+# Usage: ./install.sh [--scope project|user] [--target <dir>] [--agent <id|all>] [--force]
 set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./install.sh [--scope project|user] [--target <dir>] [--agent <id|all>] [--force]
+
+Options:
+  --target <dir>        Project directory (required with --scope project).
+  --agent <id|all>      Agent adapter(s) to install (default: all).
+  --scope project|user  Install into the project (default) or the user config.
+  --force               Overwrite existing files (default: skip them).
+  -h, --help            Show this help.
+EOF
+}
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET=""
@@ -9,20 +22,34 @@ AGENT="all"
 SCOPE="project"
 FORCE=0
 
+require_value() { # flag, value
+  if [[ $# -lt 2 || -z "$2" ]]; then
+    echo "Error: $1 requires a value" >&2
+    exit 2
+  fi
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --target) TARGET="$2"; shift 2 ;;
-    --agent) AGENT="$2"; shift 2 ;;
-    --scope) SCOPE="$2"; shift 2 ;;
+    --target) require_value "$1" "${2:-}"; TARGET="$2"; shift 2 ;;
+    --agent) require_value "$1" "${2:-}"; AGENT="$2"; shift 2 ;;
+    --scope) require_value "$1" "${2:-}"; SCOPE="$2"; shift 2 ;;
     --force) FORCE=1; shift ;;
-    -h|--help) grep '^#' "$0" | head -5; exit 0 ;;
-    *) echo "Unknown argument: $1" >&2; exit 2 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
 
-[[ -n "$TARGET" ]] || { echo 'Error: --target is required' >&2; exit 2; }
-mkdir -p "$TARGET"
-TARGET="$(cd "$TARGET" && pwd)"
+case "$SCOPE" in
+  project|user) ;;
+  *) echo "Error: --scope must be 'project' or 'user'" >&2; exit 2 ;;
+esac
+
+if [[ "$SCOPE" == "project" ]]; then
+  [[ -n "$TARGET" ]] || { echo 'Error: --target is required with --scope project' >&2; exit 2; }
+  mkdir -p "$TARGET"
+  TARGET="$(cd "$TARGET" && pwd)"
+fi
 
 WROTE=0; SKIPPED=0
 copy_file() { # src dest
@@ -31,6 +58,7 @@ copy_file() { # src dest
     SKIPPED=$((SKIPPED+1)); return
   fi
   mkdir -p "$(dirname "$dest")"
+  if [[ -e "$dest" ]]; then rm -rf "$dest"; fi
   cp -R "$src" "$dest"
   WROTE=$((WROTE+1))
 }
